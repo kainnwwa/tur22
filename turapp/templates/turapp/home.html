@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наши туры</title>
+    <link rel="stylesheet" href="/static/style/home.css">
+    <link rel="stylesheet" href="/static/style/filters.css">
+</head>
+<body>
+
+    <header class="site-header">
+    </header>
+
+    <main class="container main-content">
+        <form method="get" class="form-filter">
+            <input 
+                type="text" 
+                name="search" 
+                placeholder="Поиск туров по названию, стране или описанию..." 
+                value="{{ search_query|default:'' }}"
+            >
+            
+            <select name="level">
+                <option value="">Все уровни сложности</option>
+                <option value="Легкий" {% if level_filter == 'Легкий' %}selected{% endif %}>Легкий</option>
+                <option value="Средний" {% if level_filter == 'Средний' %}selected{% endif %}>Средний</option>
+                <option value="Сложный" {% if level_filter == 'Сложный' %}selected{% endif %}>Сложный</option>
+            </select>
+            
+            <select name="sort">
+                <option value="">Сортировка по умолчанию</option>
+                <option value="price_asc" {% if sort_param == 'price_asc' %}selected{% endif %}>Цена: от низкой к высокой</option>
+                <option value="price_desc" {% if sort_param == 'price_desc' %}selected{% endif %}>Цена: от высокой к низкой</option>
+                <option value="duration_asc" {% if sort_param == 'duration_asc' %}selected{% endif %}>Длительность: короткие первыми</option>
+                <option value="duration_desc" {% if sort_param == 'duration_desc' %}selected{% endif %}>Длительность: длинные первыми</option>
+            </select>
+            
+            <div class="filter-buttons">
+                <button type="submit">Применить фильтры</button>
+                <a href="?" class="reset-btn">Сбросить всё</a>
+            </div>
+        </form>
+
+        {% if search_query or level_filter or sort_param %}
+        <div class="active-filters">
+            {% if search_query %}
+                <span><span class="filter-label">Поиск:</span> "{{ search_query }}"</span>
+            {% endif %}
+            
+            {% if level_filter %}
+                <span><span class="filter-label">Уровень:</span> {{ level_filter }}</span>
+            {% endif %}
+            
+            {% if sort_param %}
+                <span><span class="filter-label">Сортировка:</span> 
+                {% if sort_param == 'price_asc' %}Цена (по возрастанию)
+                {% elif sort_param == 'price_desc' %}Цена (по убыванию)
+                {% elif sort_param == 'duration_asc' %}Длительность (по возрастанию)
+                {% elif sort_param == 'duration_desc' %}Длительность (по убыванию)
+                {% endif %}
+                </span>
+            {% endif %}
+            
+            <a href="?">× Очистить все фильтры</a>
+        </div>
+        {% endif %}
+
+        {% if tours %}
+            <div style="margin-bottom: 15px; color: #666; font-size: 14px;">
+                Найдено туров: {{ tours|length }}
+            </div>
+        {% endif %}
+
+        {% if tours %}
+            <div class="tours-grid">
+                {% for tour in tours %}
+                <article class="tour-card">
+                    <div class="tour-image">
+                        {% if tour.photo %}
+                            <img src="{{ tour.photo.url }}" alt="{{ tour.title }}" class="tour-photo">
+                        {% else %}
+                            <div class="no-photo">
+                                <span>Изображение тура</span>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="tour-info">
+                        <div class="tour-header">
+                            <h2 class="tour-title">{{ tour.title }}</h2>
+                            <div class="tour-meta">
+                                <span class="tour-country">{{ tour.country }}</span>
+                                <span class="tour-duration">{{ tour.duration }} дней</span>
+                            </div>
+                        </div>
+
+                        <p class="tour-description">
+                            {{ tour.description|truncatewords:25 }}
+                        </p>
+
+                        <div class="tour-footer">
+                            <div class="tour-price">{{ tour.price }} ₽</div>
+                            <div class="tour-level">{{ tour.level }}</div>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-tours">
+                <p>{% if search_query or level_filter %}По вашему запросу туров не найдено{% else %}Пока нет доступных туров{% endif %}</p>
+                {% if not search_query and not level_filter %}
+                    <a href="/admin/turapp/tour/add/" class="admin-btn">Добавить первый тур</a>
+                {% endif %}
+            </div>
+        {% endif %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 Туристическое агентство</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const selects = document.querySelectorAll('.form-filter select');
+            selects.forEach(select => {
+                select.addEventListener('change', function() {
+                    this.form.submit();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
