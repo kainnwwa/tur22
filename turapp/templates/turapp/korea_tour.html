@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Весеннее путешествие в Южную Корею</title>
+       <link rel="stylesheet" href="{% static 'style/korea.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Весеннее путешествие в Южную Корею</h1>
+        <p>Погружение в историю и культуру в период цветения сакуры</p>
+        <div class="image-row">
+        <div class="image-cell">
+            <img src="{% static 'media/9.jpg' %}" alt="koreaspring">
+        </div>
+        <div class="image-cell">
+            <img src="{% static 'media/10.jpg' %}" alt="koreaspring1">
+            <img src="{% static 'media/11.png' %}" alt="koreaspring2">
+        </div>
+    </header>
+    
+    <section>
+        <h2>Что вас ждет?</h2>
+        <p>Главное событие этого весеннего путешествия — захватывающее дух цветение сакуры. В этот период дворцы Сеула, набережные реки Хан и парки Пусана окутаны нежнейшим розово-белым облаком. Приглашаем вас увидеть Южную Корею в самый романтичный период — бомхва — когда родина дорам и к-попа буквально утопает в миллионах лепестков дикой вишни.</p>
+        
+        <h3>Программа</h3>
+        <ul>
+           <li>Посетите дворец Кёнбоккун в Сеуле</li> 
+           <li>Исследуйте оживленные рынки Мёндона</li> 
+           <li>Отдохните на пляжах острова Чеджу</li> 
+           <li>Погрузитесь в культуру K-pop и корейскую кухню</li>
+        </ul>
+        
+        <h3>Длительность и стоимость</h3>
+        <p>Длительность: 9 дней<br>Стоимость: 286000р</p>
+        
+        
+        
+    </section>
+    <iframe class="cart_style" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d202405.65364893616!2d126.80932969514474!3d37.564761551634874!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357ca2012d5c39cf%3A0x7e11eca1405bf29b!2z0KHQtdGD0LssINCu0LbQvdCw0Y8g0JrQvtGA0LXRjw!5e0!3m2!1sru!2sru!4v1771258648653!5m2!1sru!2sru" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <section class="consult-section">
+    <h2 class="consult-title">Нужна консультация?</h2>
+    
+    <form class="consult-form" id="simpleForm">
+        <input type="text" class="consult-input" id="name" placeholder="Ваше имя" required>
+        <input type="tel" class="consult-input" id="phone" placeholder="+7 (999) 999-99-99" required>
+        
+        <select class="consult-select" id="method">
+            <option value="Telegram">Telegram</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Звонок">Звонок</option>
+        </select>
+        
+        <button type="submit" class="consult-button" id="sendBtn">Отправить</button>
+        <div class="consult-result" id="result"></div>
+    </form>
+</section>
+<script src="{% static 'korea.js' %}"></script>
+</body>
+</html>

@@ -39,3 +39,7 @@ def home(request):
     }
     
     return render(request, 'turapp/home.html', context)
+
+def korea_tour(request):
+    """Страница с туром в Южную Корею"""
+    return render(request, 'turapp/korea_tour.html') 
