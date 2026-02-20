@@ -1,5 +1,5 @@
 
-* {
+*{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -8,8 +8,7 @@
 body {
     font-family: 'Helvetica Neue', Arial, sans-serif;
     line-height: 1.6;
-    color: #333;
-    background-color: #f8f9fa;
+    background-color: #ffffff;
 }
 
 .container {
@@ -20,14 +19,13 @@ body {
 
 
 .site-header {
-    background:url(../media/indonesia-final-text-only-end-v1-06-online-video-cutter.com-2-1.mp4.jpg) center/cover no-repeat;
+    background:url(../media/Frame\ 1\ \(1\).png) center/cover no-repeat;
     height: 400px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    color: white;
-    margin-bottom: 40px;
+    margin-bottom: 20px;
     position: relative;
 }
 
@@ -140,19 +138,9 @@ body {
     font-size: 0.95rem;
 }
 
-.tour-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 20px;
-    padding-top: 15px;
-    border-top: 1px solid #eee;
-}
-
 .tour-price {
     font-size: 1.8rem;
     font-weight: 700;
-    color: #e74c3c;
 }
 
 .tour-level {
@@ -237,7 +225,7 @@ body {
     padding: 12px;
     margin-bottom: 10px;
     border: 1px solid #ddd;
-    border-radius: 4px;
+    border-radius: 30px;
     font-size: 14px;
     font-family: inherit;
     box-sizing: border-box;
@@ -265,14 +253,6 @@ body {
 }
 
 
-.form-filter input[type="text"]:focus,
-.form-filter select:focus {
-    outline: none;
-    border-color: #4CAF50;
-    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
-}
-
-
 .form-filter .filter-buttons {
     display: flex;
     gap: 10px;
@@ -283,10 +263,10 @@ body {
 .form-filter .filter-buttons button[type="submit"] {
     flex: 1;
     padding: 12px;
-    background-color: #4CAF50;
+    background-color: #2D495E;
     color: white;
     border: none;
-    border-radius: 4px;
+    border-radius: 30px;
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;
@@ -294,7 +274,7 @@ body {
 }
 
 .form-filter .filter-buttons button[type="submit"]:hover {
-    background-color: #43A047;
+    background-color: #7593aa;
 }
 
 
@@ -303,7 +283,7 @@ body {
     background-color: #f5f5f5;
     color: #666;
     text-decoration: none;
-    border-radius: 4px;
+    border-radius: 30px;
     font-size: 14px;
     display: flex;
     align-items: center;
@@ -322,7 +302,7 @@ body {
     margin-bottom: 20px;
     padding: 15px;
     background-color: #f8f9fa;
-    border-radius: 4px;
+    border-radius: 30px;
     font-size: 14px;
     line-height: 1.5;
     border-left: 4px solid #4CAF50;
@@ -345,7 +325,7 @@ body {
     text-decoration: none;
     margin-left: 10px;
     padding: 2px 6px;
-    border-radius: 3px;
+    border-radius: 30px;
 }
 
 .active-filters a:hover {
@@ -407,6 +387,6 @@ body {
     background-color: #4CAF50;
     color: white;
     text-decoration: none;
-    border-radius: 4px;
+    border-radius: 30px;
     font-size: 14px;
 }
